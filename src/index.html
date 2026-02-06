@@ -84,9 +84,6 @@ let yesButtonSize = 100; // initial size in px
 const sizeIncrement = 40; // size increase per "No"
 const animationDuration = 800; // animation duration
 
-// Audio context for better mobile compatibility
-let audioContext = null;
-
 // Flag to prevent multiple triggers after final decision
 let finalSequenceStarted = false;
 
@@ -182,7 +179,7 @@ function checkOverlapAndProceed() {
 }
 
 function showFinalMessage() {
-  // Play music only here, with AudioContext initialization
+  // Play music only here
   playMusic();
 
   container.innerHTML = `
@@ -221,20 +218,10 @@ function animateButtonToSize(button, startSize, targetSize, callback) {
   requestAnimationFrame(animate);
 }
 
-// Play music only when "Yes" clicked, with AudioContext for mobile
+// Play music only when "Yes" clicked
 function playMusic() {
-  if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  }
   if (music.paused) {
-    // Create source and connect
-    const source = audioContext.createMediaElementSource(music);
-    source.connect(audioContext.destination);
     music.play().catch(() => {});
-    // Resume context if suspended
-    if (audioContext.state === 'suspended') {
-      audioContext.resume();
-    }
   }
 }
 
